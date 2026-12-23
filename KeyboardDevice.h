@@ -81,6 +81,9 @@ public:
     void mediaKeyPress(uint32_t mediaKey);
     void mediaKeyRelease(uint32_t mediaKey);
     void mediaKeyPressRelease(uint32_t mediaKey);
+    void modifierKeyPressReleaseTimed(uint8_t modifier,  uint16_t PressTime);
+    void mediaKeyPressReleaseTimed(uint32_t mediaKey,  uint16_t PressTime);
+    void keyPressReleaseTimed(uint8_t keyCode,  uint16_t PressTime);
 
     Signal<KeyboardOutputReport> onLED;
 
