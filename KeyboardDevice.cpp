@@ -109,6 +109,13 @@ void KeyboardDevice::modifierKeyPressRelease(uint8_t modifier)
     modifierKeyRelease(modifier);   // Key released
 }
 
+void KeyboardDevice::modifierKeyPressReleaseTimed(uint8_t modifier,  uint16_t PressTime)
+{
+    modifierKeyPress(modifier);     // Key pressed
+    std::this_thread::sleep_for(std::chrono::milliseconds(PressTime)); // Keep pressed
+    modifierKeyRelease(modifier);   // Key released
+}
+
 
 void KeyboardDevice::modifierKeyRelease(uint8_t modifier)
 {
@@ -142,6 +149,14 @@ void KeyboardDevice::mediaKeyPressRelease(uint32_t mediaKey)
     std::this_thread::sleep_for(std::chrono::milliseconds(10)); // Keep pressed
     mediaKeyRelease(mediaKey);   // Key released
 }
+
+void KeyboardDevice::mediaKeyPressReleaseTimed(uint32_t mediaKey,  uint16_t PressTime)
+{
+    mediaKeyPress(mediaKey);     // Key pressed
+    std::this_thread::sleep_for(std::chrono::milliseconds(PressTime)); // Keep pressed
+    mediaKeyRelease(mediaKey);   // Key released
+}
+
 
 
 
@@ -208,6 +223,13 @@ void KeyboardDevice::keyPressRelease(uint8_t keyCode)
 {
     keyPress(keyCode);     // Key pressed
     std::this_thread::sleep_for(std::chrono::milliseconds(10)); // Keep pressed
+    keyRelease(keyCode);   // Key released
+}
+
+void KeyboardDevice::keyPressReleaseTimed(uint8_t keyCode,  uint16_t PressTime)
+{
+    keyPress(keyCode);     // Key pressed
+    std::this_thread::sleep_for(std::chrono::milliseconds(PressTime)); // Keep pressed
     keyRelease(keyCode);   // Key released
 }
 
