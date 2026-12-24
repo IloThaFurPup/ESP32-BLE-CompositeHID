@@ -2,6 +2,9 @@
 #include "KeyboardDescriptors.h"
 #include "BleCompositeHID.h"
 
+#include "freertos/FreeRTOS.h"   // ESPIDF path
+#include "freertos/task.h"
+
 #if defined(CONFIG_ARDUHAL_ESP_LOG)
 #include "esp32-hal-log.h"
 #define LOG_TAG "KeyboardDevice"
